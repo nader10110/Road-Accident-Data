@@ -1,52 +1,68 @@
-# 🚦 Road Accident Analysis Dashboard (2021-2022)
-
-## 📌 Project Overview
-The objective of this project is to provide the **Ministry of Transport** and other stakeholders with a comprehensive analysis of road accident data for the years 2021 and 2022. The dashboard offers critical insights into casualties, accident severity, and geographical hotspots to facilitate data-driven safety improvements.
----
-
-## 🎯 Key Requirements & KPIs
-* **Primary KPIs:** Total Casualties and Total Accidents for the Current Year (CY) with **Year-over-Year (YoY)** growth comparison.
-* **Severity Tracking:** Breakdown of casualties by severity: **Fatal**, **Serious**, and **Slight**.
-* **Vehicle & Road Analysis:** Identifying which vehicle types and road types (e.g., Single Carriageway) are most involved in accidents.
-* **Environmental Insights:** Analysis based on Light Conditions (Day/Night), Weather, and Location (Urban/Rural).
+# 🚦 Road Accident Performance Analysis (2021-2022)
+> **Transforming raw accident data into life-saving insights through advanced Power BI analytics.**
 
 ---
 
-## 🛠️ Data Strategy & Modeling
+## 📖 1. The Narrative (Project Overview)
+Road safety is a critical public concern. For government agencies and transport departments, understanding where, when, and why accidents happen is the first step toward saving lives.
 
-### 1. Data Cleaning & Transformation
-* **Value Consistency:** Fixed data entry errors in the `Accident_Severity` column (e.g., corrected "fetal" to "fatal").
-* **Data Grouping:** Created custom groups for `Vehicle_Type` to consolidate multiple motorcycle categories into a single **"BIKE"** group for clearer analysis.
-* **Light Conditions:** Grouped various dark conditions into a unified **"Dark"** category.
-
-### 2. The Power of the Calendar Table
-I implemented a dedicated `Calendar Table` and linked it to the `Accident Date` in the main data. This relationship is crucial for:
-* **Time Intelligence:** Enabling the use of `TOTALYTD` and `SAMEPERIODLASTYEAR`.
-* **Accuracy:** Ensuring YoY and Monthly trend comparisons are synchronized and accurate.
+**The Mission:** To build a comprehensive "Decision Support System" that compares Current Year (2022) performance against the Previous Year (2021), identifying trends, high-risk road types, and the human cost of traffic incidents.
 
 ---
 
-## 📊 DAX Calculations
-Some of the core measures used in this dashboard:
-* **Current Year Casualties:**
-  `CY Casualties = TOTALYTD(SUM(Data[Number_of_Casualties]), 'Calendar'[Date])`
-* **Year-over-Year Growth:**
-  `YoY Growth = DIVIDE([CY Casualties] - [PY Casualties], [PY Casualties])`
+## 🛠️ 2. Data Strategy & Architecture
+I didn't just visualize data; I built a robust **Star Schema** to power accurate Time Intelligence.
+
+* **Data Cleaning:** Standardized inconsistent labels (e.g., fixing `fetal` to `fatal`) and removed redundant noise.
+* **The Power of a Calendar Table:** I created a dedicated `Calendar_Table` linked to the fact data to enable complex **DAX Time Intelligence**. Without this, accurate **YoY (Year-over-Year)** and **YTD (Year-to-Date)** comparisons would be impossible.
+* **Feature Engineering:** * **Vehicle Grouping:** Consolidated over 15 vehicle types into clear categories (e.g., all motorcycle variants into **"BIKE"**) for better readability.
+    * **Light Conditions:** Grouped various sub-categories into a unified **"Dark"** segment to analyze nighttime risks.
 
 ---
 
-## 💡 Key Business Insights
-* **Infrastructure Alert:** **Single Carriageway** roads account for approximately **50% of all casualties**. This indicates a high-priority area for infrastructure investment or safety enforcement.
-* **Positive Trends:**
-    * **Total Casualties:** Decreased by **11.9%** (195.7K total).
-    * **Fatalities:** Saw a significant drop of **33.3%** (2.9K total).
-* **Urban vs. Rural:** **61.95%** of accidents occur in Urban areas, while the majority of accidents (**73.84%**) happen during daylight hours.
+## 🖥️ 3. The Solution: Road Safety Command Center
+This interactive dashboard provides a 360-degree view of safety metrics across the UK.
+
+![Road Accident Dashboard Preview](dashboard.jpg)
 
 ---
 
-## 👥 Stakeholders
-* Ministry of Transport & Road Transport Department.
-* Police Force & Emergency Services.
-* Road Safety Corps & Transport Operators.
-* General Public and Media.
+## 🔍 4. Key Performance Indicators (The Insights)
+Based on the **2022 (Current Year)** performance analysis:
 
+* **Human Impact:** Total Casualties reached **195.7K**, showing a positive **-11.9% YoY decrease**.
+* **Incident Frequency:** Total Accidents stood at **144.4K**, dropping by **-11.7% YoY**.
+* **Severity Breakdown:**
+    * **Fatal:** 2.9K (Impressive **-33.3% reduction**).
+    * **Serious:** 27.0K (**-16.2% decrease**).
+    * **Slight:** 165.8K (**-10.6% decrease**).
+* **The "Single Carriageway" Risk:** Over **50% of casualties (145K)** occur on single carriageways.
+* **Environmental Factors:** **73.84%** of accidents occur during the **Day**, while **61.95%** happen in **Urban** areas.
+
+---
+
+## 💡 5. Strategic Recommendations (Consultant's View)
+1.  **Infrastructure Overhaul:** Since **~50%** of casualties are on **Single Carriageways**, the Ministry of Transport should prioritize converting high-traffic single lanes into dual carriageways to reduce head-on collision risks.
+2.  **Urban Enforcement:** With **61.95%** of accidents in urban zones, I recommend increasing police presence and traffic cameras in city centers.
+3.  **Vulnerable Road Users:** Analyze the **15.6K bike casualties** to implement safer bike lanes, as they represent a significant portion of non-car incidents.
+4.  **Targeted Safety Campaigns:** Focus on the **September-November peak** identified in the Monthly Trend to launch national awareness campaigns before winter sets in.
+
+---
+
+## 🔧 6. Technical Deep-Dive (DAX Formulas)
+I used advanced DAX to ensure the dashboard reflects "Moving" time windows:
+* **CY Casualties:** `TOTALYTD(SUM(Data[Number_of_Casualties]), 'Calendar'[Date])`
+* **PY Casualties:** `CALCULATE(SUM(Data[Number_of_Casualties]), SAMEPERIODLASTYEAR('Calendar'[Date]))`
+* **YoY Growth:** `DIVIDE([CY Casualties] - [PY Casualties], [PY Casualties])`
+
+---
+
+## 👥 7. Key Stakeholders
+* Ministry of Transport & Police Force.
+* Emergency Services & Road Safety Corps.
+* Public & Media for awareness.
+
+---
+
+### 🤝 Let's Make Roads Safer with Data
+I bridge the gap between "Number of Accidents" (Frequency) and "Number of Casualties" (Impact) to provide a complete vision.
