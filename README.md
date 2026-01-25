@@ -23,7 +23,8 @@ I didn't just visualize data; I built a robust **Star Schema** to power accurate
 ## 🖥️ 3. The Solution: Road Safety Command Center
 This interactive dashboard provides a 360-degree view of safety metrics across the UK.
 
-![Road Accident Dashboard](Road%20Accident%20Dashboard.jpg)
+<img width="1166" height="651" alt="dashboard" src="https://github.com/user-attachments/assets/2cf0c14f-4647-47f7-8aa2-b8cd88c298fc" />
+
 ---
 
 ## 🔍 4. Key Performance Indicators (The Insights)
