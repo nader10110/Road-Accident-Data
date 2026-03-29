@@ -224,14 +224,6 @@ YOY Accident =
 - **Data cleaning before modelling** — even a single typo ("fetal" vs "fatal") would have silently split a KPI card into two categories.
 - **Sort by Column** solves chronological chart ordering when month names are text strings.
 
----
 
-## 🔗 Resources
-
-- [Live Dashboard](https://app.powerbi.com/view?r=eyJrIjoiMDQzOTViNDEtODQzZS00OTE0LTg5MzQtNDNiNTAxYWVlOWE5IiwidCI6IjJiYjZlNWJjLWMxMDktNDdmYi05NDMzLWMxYzZmNGZhMzNmZiIsImMiOjl9)
-- [UK Road Safety Data — GOV.UK](https://www.data.gov.uk/dataset/road-accidents-safety-data)
-- [Power BI Time Intelligence Reference](https://learn.microsoft.com/en-us/dax/time-intelligence-functions-dax)
-
----
 
 *Built with Power BI Desktop · DAX · Power Query (M)*
